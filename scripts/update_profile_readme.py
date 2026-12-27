@@ -28,6 +28,8 @@ COLORS = {
 LINKEDIN_URL = "https://www.linkedin.com/in/omkar-pawar-dev/"
 EMAIL_ADDRESS = "omkarp2541@gmail.com"
 ADDITIONAL_EMAIL_ADDRESS = "omkarpawar.rmdstic.it@gmail.com"
+TASKMASTER_LIVE_URL = "https://taskmaster-pro-nkbe.onrender.com/login"
+TASKMASTER_GITHUB_URL = "https://github.com/Omkar-Pawar-dev/TaskMaster-Pro"
 
 
 def github_get(path: str) -> object:
@@ -177,6 +179,17 @@ def main() -> None:
         metadata = [f"★ {int(repo.get('stargazers_count', 0))}"]
         if language:
             metadata.append(language)
+        if str(repo["name"]).casefold() == "taskmaster-pro":
+            description = (
+                "Role-based Flask task workspace with private groups, smart deadlines, "
+                "completion history, role flares, Google sign-in, light/dark themes, "
+                "self-service signup, and hardened account security"
+            )
+            project_lines.append(
+                f"- [TaskMaster-Pro]({TASKMASTER_GITHUB_URL}) — {markdown_text(description)} "
+                f"[Live app]({TASKMASTER_LIVE_URL}) · " + " · ".join(metadata)
+            )
+            continue
         project_lines.append(
             f"- [{repo_name}]({repo['html_url']}) — {description} · " + " · ".join(metadata)
         )
